@@ -186,7 +186,7 @@ button.tile:focus-visible{outline:3px solid var(--lav-d);outline-offset:3px}
 .group h3 span{font-size:.8rem;font-family:"Gowun Dodum",sans-serif;color:var(--muted)}
 
 /* 표정 뷰어 (인물 팝업) */
-.viewer{position:relative;aspect-ratio:4/3;margin:12px 0 14px;border-radius:24px;overflow:hidden;border:4px solid #fff;box-shadow:var(--shadow);background:var(--lav)}
+.viewer{position:relative;aspect-ratio:3/2;margin:12px 0 14px;border-radius:24px;overflow:hidden;border:4px solid #fff;box-shadow:var(--shadow);background:var(--lav)}
 .viewer>img{width:100%;height:100%;object-fit:cover}
 .viewer .cap{position:absolute;left:14px;bottom:14px;padding:5px 14px;border-radius:999px;background:rgba(255,255,255,.9);font-size:.88rem;font-weight:700}
 .navbtn{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:2px solid #fff;
@@ -194,7 +194,7 @@ button.tile:focus-visible{outline:3px solid var(--lav-d);outline-offset:3px}
 .navbtn:hover{background:#fff;transform:translateY(-50%) scale(1.08)}
 .navbtn.prev{left:10px}.navbtn.next{right:10px}
 .thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
-.thumb{position:relative;aspect-ratio:1;border-radius:16px;border:3px solid #fff;overflow:hidden;cursor:pointer;padding:0;background:var(--lav);box-shadow:0 4px 12px rgba(150,120,200,.15);transition:.2s}
+.thumb{position:relative;aspect-ratio:3/2;border-radius:16px;border:3px solid #fff;overflow:hidden;cursor:pointer;padding:0;background:var(--lav);box-shadow:0 4px 12px rgba(150,120,200,.15);transition:.2s}
 .thumb img{width:100%;height:100%;object-fit:cover}
 .thumb span{position:absolute;inset:auto 0 0 0;padding:2px 2px 3px;font-size:.66rem;text-align:center;background:rgba(255,255,255,.88);line-height:1.2}
 .thumb.on{border-color:var(--pink-d)}
