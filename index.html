@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>마법소녀 영창 (가제)</title>
+  <meta name="description" content="도망친 마법소녀들이 갇힌 영창. 당신에게 맡겨진 일은, 그녀들을 다시 세상으로 돌려보내는 것.">
+  <meta property="og:title" content="마법소녀 영창 (가제)">
+  <meta property="og:description" content="도망친 마법소녀들이 갇힌 영창. 당신에게 맡겨진 일은, 그녀들을 다시 세상으로 돌려보내는 것.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='52'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+
+  <header class="nav">
+    <a class="brand" href="#top">✦ <span id="brandTitle">마법소녀 영창</span></a>
+    <nav>
+      <a href="#map">배치도</a>
+      <a href="#residents">입소자</a>
+      <a href="#gallery">표정</a>
+      <a href="#world">세계관</a>
+      <a href="#prologue">프롤로그</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="top" class="hero">
+      <div class="hero-text">
+        <p class="eyebrow">MAGICAL GIRL · DETENTION · ROMANCE</p>
+        <h1><span id="heroTitle">마법소녀 영창</span><small>(가제)</small></h1>
+        <p class="lead">맑은 하늘 아래, 닫힌 문 너머의 소녀들.<br>
+          도망친 마법소녀들이 갇힌 영창. 당신에게 맡겨진 일은,<br class="pc"> 그녀들을 다시 세상으로 돌려보내는 것.</p>
+        <div class="stats" id="stats"></div>
+        <div class="cta">
+          <a class="btn primary" href="#map">배치도 열어보기</a>
+          <a class="btn" href="#prologue">프롤로그 읽기</a>
+          <a class="btn crack" id="crackBtn" href="#" target="_blank" rel="noopener" hidden>크랙에서 플레이</a>
+        </div>
+      </div>
+      <figure class="hero-art">
+        <div class="ring"><img src="assets/rumina-face.webp" alt="루미나"></div>
+        <figcaption><b>루미나</b><span>첫 번째 입소자</span></figcaption>
+        <i class="spark s1">✦</i><i class="spark s2">✧</i><i class="spark s3">✦</i>
+      </figure>
+    </section>
+
+    <!-- MAP -->
+    <section id="map" class="section">
+      <p class="eyebrow">FLOOR PLAN</p>
+      <h2>영창 배치도</h2>
+      <p class="sub">호실을 눌러서 안에 누가 있는지 확인해 보세요. 아직 공개되지 않은 입소자는 <b>???</b>로 표시돼요.</p>
+      <div class="plan" id="plan"></div>
+      <ul class="legend">
+        <li><i class="lg c1"></i>호실 (수감 인원 2 · 2 · 2 · 1)</li>
+        <li><i class="lg off"></i>상담실</li>
+        <li><i class="lg gate"></i>출입구</li>
+      </ul>
+    </section>
+
+    <!-- RESIDENTS -->
+    <section id="residents" class="section">
+      <p class="eyebrow">RESIDENTS</p>
+      <h2>입소자</h2>
+      <p class="sub">총 7명. 한 명씩, 사연과 함께 공개됩니다.</p>
+      <div id="residentsWrap"></div>
+    </section>
+
+    <!-- GALLERY -->
+    <section id="gallery" class="section">
+      <p class="eyebrow">EXPRESSIONS</p>
+      <h2>표정 갤러리</h2>
+      <p class="sub">대화 속에서 만나게 될 표정들이에요. 열쇠가 풀린 표정부터 순서대로 열립니다.</p>
+      <div class="chips" id="galleryChars"></div>
+      <div class="viewer" id="viewer"><img id="viewerImg" alt=""><span class="cap" id="viewerCap"></span></div>
+      <div class="thumbs" id="thumbs"></div>
+    </section>
+
+    <!-- WORLD -->
+    <section id="world" class="section">
+      <p class="eyebrow">WORLD</p>
+      <h2>세계관</h2>
+      <p class="sub">하늘에서 떨어진 에너지가 세상을 바꿨고, 그 끝에 영창이 있었어요.</p>
+      <div class="timeline">
+        <article><span class="n">01</span><h3>항성 A-175 격추</h3>
+          <p>서기 3000년이 지나 고도의 문명에 이른 인류는, 지구를 향해 날아오던 초유의 크기를 가진 항성 A-175를 격추시킨다.</p></article>
+        <article><span class="n">02</span><h3>에너지 bh3</h3>
+          <p>파괴된 항성은 지구 곳곳에 에너지를 흩뿌렸고, 훗날 이 에너지는 원소번호 bh3으로 명명된다.</p></article>
+        <article><span class="n">03</span><h3>마법소녀의 탄생</h3>
+          <p>특정 세대의 여성이 bh3와 장기간 접촉해 몸에 동화되면 마법소녀가 된다는 사실이 밝혀진다.</p></article>
+        <article><span class="n">04</span><h3>마녀화</h3>
+          <p>마법소녀가 죽으면 몸에 동화된 에너지의 배열이 바뀌어, 죽기 전 가장 강했던 욕망의 모습으로 다시 만들어진다. 이것이 마녀화다.</p></article>
+        <article><span class="n">05</span><h3>마법소녀 협회</h3>
+          <p>강력한 상위 마법소녀들은 국가와 손잡고 협회를 세웠고, 마법소녀들은 협회의 이름 아래 국가의 용병처럼 쓰이게 된다.</p></article>
+        <article class="hl"><span class="n">06</span><h3>영창</h3>
+          <p>진실을 알고 도망친 소녀들은 영창에 갇힌다. 죽이면 마녀가 되고, 살리자니 진실을 알아버린 그녀들. 교화의 여부는 당신에게 맡겨진다.</p></article>
+      </div>
+    </section>
+
+    <!-- PROLOGUE -->
+    <section id="prologue" class="section">
+      <p class="eyebrow">PROLOGUE</p>
+      <h2>프롤로그</h2>
+      <p class="sub">영창의 어느 맑은 아침.</p>
+      <div class="script">
+        <p class="line narr">X랄맞게도 맑은 하늘이다.<br>새들은 지저귀고… 꽃들은 피어나고…<br>뭐, 할 일은 해야 하겠지.</p>
+        <p class="line say"><b class="who you">당신</b>“자, 아침점호 시작한다.”</p>
+        <p class="line num">수감번호 XXXX.</p>
+        <p class="line say"><b class="who">???</b>“네.”</p>
+        <p class="line num">수감번호 XXXT.</p>
+        <p class="line say"><b class="who">???</b>“네에…”</p>
+        <p class="line dots">…</p>
+        <p class="line num">수감번호 XXXL.</p>
+        <p class="line say"><b class="who">???</b>“으응…”</p>
+        <p class="line say"><b class="who you">당신</b>“그래. 아, 특별 지시사항이 있다. 이따 오전 12시쯤에 새로운 친구들이 온다 하니 기대하고 있도록.”</p>
+        <p class="line say"><b class="who you">당신</b>“자, 정숙. 아까 부른 순서대로 상담실로 오도록.”</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>✦ <span id="footTitle">마법소녀 영창 (가제)</span> · 제작 중인 작품입니다. 설정과 내용은 변경될 수 있어요.</p>
+  </footer>
+
+  <dialog id="dlg" aria-label="호실 정보">
+    <form method="dialog"><button class="close" aria-label="닫기">✕</button></form>
+    <div id="dlgBody"></div>
+  </dialog>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
