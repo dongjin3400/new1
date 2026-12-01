@@ -57,7 +57,28 @@ const DATA = {
     { id: "c4", room: "102", revealed: false },
     { id: "c5", room: "103", revealed: false },
     { id: "c6", room: "103", revealed: false },
-    { id: "c7", room: "104", revealed: false }
+    { id: "nia", name: "니아", room: "104", revealed: true,
+      avatar: "assets/nia-face.webp",
+      tags: ["검정 머리", "민트 브릿지", "빨간 눈", "초승달 브로치"],
+      note: "요주의 · 독방 수감",
+      extras: [
+        { key: "yandere_smile",  label: "얀데레 웃음", extra: true },
+        { key: "yandere_obsess", label: "얀데레 집착", extra: true }
+      ],
+      expressions: {
+        neutral:   "assets/nia-neutral.webp",
+        smile:     "assets/nia-smile.webp",
+        happy:     "assets/nia-happy.webp",
+        sad:       "assets/nia-sad.webp",
+        angry:     "assets/nia-angry.webp",
+        flustered: "assets/nia-flustered.webp",
+        surprised: "assets/nia-surprised.webp",
+        disgust:   "assets/nia-disgust.webp",
+        breakdown: "assets/nia-breakdown.webp",
+        affection: "assets/nia-affection.webp",
+        yandere_smile:  "assets/nia-yandere-smile.webp",
+        yandere_obsess: "assets/nia-yandere-obsess.webp"
+      } }
   ],
 
   /* 표정 (10종). 이미지가 없으면 '준비 중'으로 잠겨 보입니다 */

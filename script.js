@@ -126,8 +126,10 @@
   /* ---------- 인물 팝업: 표정 넘기기 ---------- */
   const charDlg = $("#charDlg"), charBody = $("#charBody");
   const st = { c: null, key: null };
-  const unlocked = c => DATA.expressions.filter(e => c.expressions && c.expressions[e.key]);
-  const labelOf = k => (DATA.expressions.find(e => e.key === k) || {}).label || "";
+  /* 공통 표정 10종 + 캐릭터 고유 표정(c.extras) */
+  const exprList = c => DATA.expressions.concat(c.extras || []);
+  const unlocked = c => exprList(c).filter(e => c.expressions && c.expressions[e.key]);
+  const labelOf = (c, k) => (exprList(c).find(e => e.key === k) || {}).label || "";
 
   function paintChar() {
     const c = st.c, keys = unlocked(c).map(e => e.key);
@@ -137,14 +139,14 @@
       <h3>${c.name}</h3>
       <ul class="tags">${(c.tags || []).map(t => `<li>${t}</li>`).join("")}</ul>
       <div class="viewer">
-        <img src="${c.expressions[st.key]}" alt="${c.name} · ${labelOf(st.key)}">
-        <span class="cap">${c.name} · ${labelOf(st.key)}</span>
+        <img src="${c.expressions[st.key]}" alt="${c.name} · ${labelOf(c, st.key)}">
+        <span class="cap">${c.name} · ${labelOf(c, st.key)}</span>
         ${multi ? `<button class="navbtn prev" data-step="-1" aria-label="이전 표정">‹</button><button class="navbtn next" data-step="1" aria-label="다음 표정">›</button>` : ""}
       </div>
-      <div class="thumbs">${DATA.expressions.map(e => {
+      <div class="thumbs">${exprList(c).map(e => {
         const src = c.expressions && c.expressions[e.key];
         return src
-          ? `<button class="thumb ${e.key === st.key ? "on" : ""}" data-k="${e.key}" aria-label="${e.label}"><img src="${src}" alt="${e.label}"><span>${e.label}</span></button>`
+          ? `<button class="thumb ${e.key === st.key ? "on" : ""} ${e.extra ? "extra" : ""}" data-k="${e.key}" aria-label="${e.label}"><img src="${src}" alt="${e.label}"><span>${e.label}</span></button>`
           : `<button class="thumb locked" disabled aria-label="${e.label} (준비 중)"><span>${e.label}</span></button>`;
       }).join("")}</div>
       <p class="note-line">${c.note || ""}</p>`;
