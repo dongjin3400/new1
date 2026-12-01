@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>마법소녀 영창 (가제)</title>
+  <title>영창마법소녀 일일기록</title>
   <meta name="description" content="도망친 마법소녀들이 갇힌 영창. 당신에게 맡겨진 일은, 그녀들을 다시 세상으로 돌려보내는 것.">
-  <meta property="og:title" content="마법소녀 영창 (가제)">
+  <meta property="og:title" content="영창마법소녀 일일기록">
   <meta property="og:description" content="도망친 마법소녀들이 갇힌 영창. 당신에게 맡겨진 일은, 그녀들을 다시 세상으로 돌려보내는 것.">
   <meta property="og:type" content="website">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='52'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
@@ -18,67 +18,51 @@
   <div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
   <header class="nav">
-    <a class="brand" href="#top">✦ <span id="brandTitle">마법소녀 영창</span></a>
+    <a class="brand" href="#top">✦ <span id="brandA"></span> <em id="brandB"></em></a>
     <nav>
-      <a href="#map">배치도</a>
-      <a href="#residents">입소자</a>
-      <a href="#gallery">표정</a>
+      <a href="#top">홈</a>
+      <a href="#start">시작</a>
       <a href="#world">세계관</a>
-      <a href="#prologue">프롤로그</a>
+      <a href="#map">배치도</a>
+      <a href="#residents">인물</a>
     </nav>
+    <a class="cta-top" id="ctaTop" href="#" target="_blank" rel="noopener">크랙에서 플레이</a>
   </header>
 
   <main>
     <!-- HERO -->
     <section id="top" class="hero">
       <div class="hero-text">
-        <p class="eyebrow">MAGICAL GIRL · DETENTION · ROMANCE</p>
-        <h1><span id="heroTitle">마법소녀 영창</span><small>(가제)</small></h1>
-        <p class="lead">맑은 하늘 아래, 닫힌 문 너머의 소녀들.<br>
-          도망친 마법소녀들이 갇힌 영창. 당신에게 맡겨진 일은,<br class="pc"> 그녀들을 다시 세상으로 돌려보내는 것.</p>
+        <p class="dateline" id="dateline"></p>
+        <h1 class="logo" id="logo"></h1>
+        <p class="tagline" id="tagline"></p>
+        <p class="lead">도망친 마법소녀들이 갇힌 영창.<br>당신에게 맡겨진 일은, 그녀들을 다시 세상으로 돌려보내는 것.</p>
         <div class="stats" id="stats"></div>
         <div class="cta">
-          <a class="btn primary" href="#map">배치도 열어보기</a>
-          <a class="btn" href="#prologue">프롤로그 읽기</a>
-          <a class="btn crack" id="crackBtn" href="#" target="_blank" rel="noopener" hidden>크랙에서 플레이</a>
+          <a class="btn primary" id="ctaHero" href="#" target="_blank" rel="noopener">크랙에서 플레이</a>
+          <a class="btn" href="#residents">인물 보기</a>
         </div>
       </div>
-      <figure class="hero-art">
-        <div class="ring"><img src="assets/rumina-face.webp" alt="루미나"></div>
-        <figcaption><b>루미나</b><span>첫 번째 입소자</span></figcaption>
-        <i class="spark s1">✦</i><i class="spark s2">✧</i><i class="spark s3">✦</i>
-      </figure>
+      <div class="wt">
+        <p class="wt-label">세계관 웹툰</p>
+        <button class="wt-card" id="wtCard" aria-label="세계관 웹툰 열기"></button>
+        <p class="wt-cap"><b id="wtHint"></b><span>세계관 웹툰</span></p>
+      </div>
     </section>
 
-    <!-- MAP -->
-    <section id="map" class="section">
-      <p class="eyebrow">FLOOR PLAN</p>
-      <h2>영창 배치도</h2>
-      <p class="sub">호실을 눌러서 안에 누가 있는지 확인해 보세요. 아직 공개되지 않은 입소자는 <b>???</b>로 표시돼요.</p>
-      <div class="plan" id="plan"></div>
-      <ul class="legend">
-        <li><i class="lg c1"></i>호실 (수감 인원 2 · 2 · 2 · 1)</li>
-        <li><i class="lg off"></i>상담실</li>
-        <li><i class="lg gate"></i>출입구</li>
-      </ul>
-    </section>
-
-    <!-- RESIDENTS -->
-    <section id="residents" class="section">
-      <p class="eyebrow">RESIDENTS</p>
-      <h2>입소자</h2>
-      <p class="sub">총 7명. 한 명씩, 사연과 함께 공개됩니다.</p>
-      <div id="residentsWrap"></div>
-    </section>
-
-    <!-- GALLERY -->
-    <section id="gallery" class="section">
-      <p class="eyebrow">EXPRESSIONS</p>
-      <h2>표정 갤러리</h2>
-      <p class="sub">대화 속에서 만나게 될 표정들이에요. 열쇠가 풀린 표정부터 순서대로 열립니다.</p>
-      <div class="chips" id="galleryChars"></div>
-      <div class="viewer" id="viewer"><img id="viewerImg" alt=""><span class="cap" id="viewerCap"></span></div>
-      <div class="thumbs" id="thumbs"></div>
+    <!-- START -->
+    <section id="start" class="section">
+      <p class="eyebrow">START</p>
+      <h2>점호가 끝난 아침</h2>
+      <p class="sub">이야기는 영창의 아침 점호에서 시작돼요.</p>
+      <div class="timeline">
+        <article><span class="n">01</span><h3>아침 점호</h3>
+          <p>맑은 하늘이 얄미운 아침. 당신은 수감번호를 하나씩 부르며 입소자들의 대답을 확인한다.</p></article>
+        <article><span class="n">02</span><h3>상담실로</h3>
+          <p>점호가 끝나면 부른 순서대로 한 명씩 상담실로 불려 온다. 닫힌 문이 처음 열리는 자리.</p></article>
+        <article class="hl"><span class="n">03</span><h3>첫 번째 대화</h3>
+          <p>가장 먼저 불린 입소자와의 대화가 이야기의 첫 장면이 된다.</p></article>
+      </div>
     </section>
 
     <!-- WORLD -->
@@ -102,34 +86,49 @@
       </div>
     </section>
 
-    <!-- PROLOGUE -->
-    <section id="prologue" class="section">
-      <p class="eyebrow">PROLOGUE</p>
-      <h2>프롤로그</h2>
-      <p class="sub">영창의 어느 맑은 아침.</p>
-      <div class="script">
-        <p class="line narr">X랄맞게도 맑은 하늘이다.<br>새들은 지저귀고… 꽃들은 피어나고…<br>뭐, 할 일은 해야 하겠지.</p>
-        <p class="line say"><b class="who you">당신</b>“자, 아침점호 시작한다.”</p>
-        <p class="line num">수감번호 XXXX.</p>
-        <p class="line say"><b class="who">???</b>“네.”</p>
-        <p class="line num">수감번호 XXXT.</p>
-        <p class="line say"><b class="who">???</b>“네에…”</p>
-        <p class="line dots">…</p>
-        <p class="line num">수감번호 XXXL.</p>
-        <p class="line say"><b class="who">???</b>“으응…”</p>
-        <p class="line say"><b class="who you">당신</b>“그래. 아, 특별 지시사항이 있다. 이따 오전 12시쯤에 새로운 친구들이 온다 하니 기대하고 있도록.”</p>
-        <p class="line say"><b class="who you">당신</b>“자, 정숙. 아까 부른 순서대로 상담실로 오도록.”</p>
-      </div>
+    <!-- MAP -->
+    <section id="map" class="section">
+      <p class="eyebrow">FLOOR PLAN</p>
+      <h2>영창 배치도</h2>
+      <p class="sub">호실을 눌러서 안에 누가 있는지 확인해 보세요. 아직 공개되지 않은 입소자는 <b>???</b>로 표시돼요.</p>
+      <div class="plan" id="plan"></div>
+      <ul class="legend">
+        <li><i class="lg c1"></i>호실 (수감 인원 2 · 2 · 2 · 1)</li>
+        <li><i class="lg off"></i>상담실</li>
+        <li><i class="lg gate"></i>출입구</li>
+      </ul>
+    </section>
+
+    <!-- RESIDENTS -->
+    <section id="residents" class="section">
+      <p class="eyebrow">RESIDENTS</p>
+      <h2>영창에 남은 이름들</h2>
+      <p class="sub">카드를 누르면 표정을 넘겨 볼 수 있어요. 총 7명, 한 명씩 공개됩니다.</p>
+      <div id="residentsWrap"></div>
     </section>
   </main>
 
   <footer>
-    <p>✦ <span id="footTitle">마법소녀 영창 (가제)</span> · 제작 중인 작품입니다. 설정과 내용은 변경될 수 있어요.</p>
+    <p>✦ <span id="footTitle"></span> · 세계관 기록 · 등장인물은 모두 성인입니다.</p>
+    <p class="tiny">제작 중인 작품이며 설정과 내용은 변경될 수 있어요.</p>
   </footer>
 
+  <!-- 호실 팝업 -->
   <dialog id="dlg" aria-label="호실 정보">
     <form method="dialog"><button class="close" aria-label="닫기">✕</button></form>
     <div id="dlgBody"></div>
+  </dialog>
+
+  <!-- 인물 팝업 (표정 넘기기) -->
+  <dialog id="charDlg" aria-label="인물 정보">
+    <form method="dialog"><button class="close" aria-label="닫기">✕</button></form>
+    <div id="charBody"></div>
+  </dialog>
+
+  <!-- 웹툰 팝업 -->
+  <dialog id="wtDlg" class="wide" aria-label="세계관 웹툰">
+    <form method="dialog"><button class="close" aria-label="닫기">✕</button></form>
+    <div id="wtBody"></div>
   </dialog>
 
   <script src="data.js"></script>

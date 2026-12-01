@@ -1,12 +1,23 @@
 /* ============================================================
    사이트 내용은 이 파일만 고치면 바뀝니다.
-   - 캐릭터 공개:  revealed: true 로 바꾸고 name / avatar / tags 채우기
-   - 표정 이미지 추가: expressions 안에 키: "assets/파일명.webp" 추가
-   - 크랙 링크:   crackUrl 에 주소 넣으면 버튼이 나타납니다
+   - 크랙 링크:     crackUrl 에 주소를 넣으면 상단 버튼이 활성화돼요
+   - 로고 이미지:   logo 에 "assets/logo.webp" 처럼 경로를 넣으면 글자 로고 대신 표시돼요
+   - 웹툰:          webtoon.cover(표지) / webtoon.pages(컷 이미지 목록)를 채우면 열려요
+   - 캐릭터 공개:   revealed: true 로 바꾸고 name / avatar / tags 채우기
+   - 표정 이미지:   expressions 안에 키: "assets/파일명.webp" 추가
    ============================================================ */
 const DATA = {
-  title: "마법소녀 영창 (가제)",
+  title: ["영창마법소녀", "일일기록"],
+  dateline: "영창 · 일일기록 · 아침 점호 직전",
+  tagline: "맑은 하늘 아래, 닫힌 문 너머의 소녀들.",
   crackUrl: "",
+  logo: "",
+
+  webtoon: {
+    title: "세계관 웹툰",
+    cover: "",   // 예: "assets/webtoon-cover.webp"
+    pages: []    // 예: ["assets/wt-01.webp", "assets/wt-02.webp"]
+  },
 
   /* 호실 / 시설 (배치도에 그려지는 순서) */
   rooms: [
@@ -38,7 +49,7 @@ const DATA = {
     { id: "c7", room: "104", revealed: false }
   ],
 
-  /* 표정 갤러리 (10종). 이미지가 없으면 '준비 중'으로 잠겨 보입니다 */
+  /* 표정 (10종). 이미지가 없으면 '준비 중'으로 잠겨 보입니다 */
   expressions: [
     { key: "neutral",   label: "기본 / 무표정" },
     { key: "smile",     label: "미소" },
