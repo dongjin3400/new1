@@ -1,187 +1,216 @@
 (function () {
-  const $ = (s, r = document) => r.querySelector(s);
-  const chars = DATA.characters;
-  const cells = DATA.rooms.filter(r => r.kind === "cell");
-  const inRoom = id => chars.filter(c => c.room === id);
-  const roomTitle = id => (DATA.rooms.find(r => r.id === id) || {}).title || "";
-  const revealed = chars.filter(c => c.revealed);
-  const show = d => { if (typeof d.showModal === "function") d.showModal(); else d.setAttribute("open", ""); };
+  const $ = s => document.querySelector(s);
+  const C = DATA.characters, X = DATA.expressions;
+  const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const sig = c => `<span class="sig"><svg class="em" viewBox="0 0 100 100" aria-hidden="true">${EMBLEMS[c.id] || ""}</svg></span>`;
+  const given = c => c.name.split(" ").pop();
+  const src = (c, k) => `assets/${c.id}-${k}.${c.ext || "webp"}`;
+  const tint = c => `--c:${c.color};--deep:${c.deep}`;
 
-  /* ---------- 제목 / 상단 ---------- */
-  const [t1, t2] = DATA.title;
-  const fullTitle = t1 + " " + t2;
-  document.title = fullTitle;
-  $("#brandA").textContent = t1;
-  $("#brandB").textContent = t2;
-  $("#footTitle").textContent = fullTitle;
-  $("#dateline").textContent = DATA.dateline;
-  $("#tagline").textContent = DATA.tagline;
-  const logo = $("#logo");
-  logo.setAttribute("aria-label", fullTitle);
-  logo.innerHTML = DATA.logo
-    ? `<img class="logo-img" src="${DATA.logo}" alt="${fullTitle}">`
-    : `<span class="t1">${t1}</span><span class="t2">${t2}</span>`;
-
-  /* 크랙 버튼: 링크가 없으면 '공개 예정'으로 */
-  ["ctaTop", "ctaHero"].forEach(id => {
-    const a = $("#" + id);
-    if (DATA.crackUrl) { a.href = DATA.crackUrl; }
-    else {
-      a.removeAttribute("href"); a.removeAttribute("target");
-      a.classList.add("soon"); a.setAttribute("aria-disabled", "true");
-      a.textContent = "크랙 공개 예정";
-    }
+  /* 제목 · 버튼 */
+  const [a, b] = DATA.title, full = `${a} ${b}`;
+  document.title = full;
+  $(".brand").innerHTML = `${esc(a)} <em style="font-style:normal">${esc(b)}</em>`;
+  $("#logo").innerHTML = `<span>${esc(a)}</span> <span class="b">${esc(b)}</span>`;
+  $("#footTitle").textContent = full;
+  document.querySelectorAll("[data-play]").forEach(el => {
+    if (DATA.crackUrl) { el.href = DATA.crackUrl; el.target = "_blank"; el.rel = "noopener"; el.textContent = "크랙에서 플레이"; }
+    else { el.classList.add("soon"); el.textContent = "크랙 공개 예정"; }
   });
+  const nav = $(".nav");
+  const onScroll = () => nav.classList.toggle("on", scrollY > innerHeight * .7);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
 
-  $("#stats").innerHTML =
-    `<span>입소자 <b>${chars.length}</b>명</span>` +
-    `<span>호실 <b>${cells.length}</b>개</span>` +
-    `<span>공개 <b>${revealed.length}</b> / ${chars.length}</span>`;
-
-  /* ---------- 웹툰 ---------- */
-  const wt = DATA.webtoon || {};
-  const hasPages = !!(wt.pages && wt.pages.length);
-  const wtCard = $("#wtCard"), wtDlg = $("#wtDlg"), wtBody = $("#wtBody");
-  wtCard.innerHTML = wt.cover
-    ? `<img src="${wt.cover}" alt="${wt.title} 표지">`
-    : `<span class="ph"><i>✦</i><b>WEBTOON</b><small>준비 중</small></span>`;
-  $("#wtHint").textContent = hasPages ? "누르면 바로 열린다" : "곧 공개돼요";
-  wtCard.addEventListener("click", () => {
-    wtBody.innerHTML = `<p class="eyebrow">WEBTOON</p><h3>${wt.title}</h3>` + (hasPages
-      ? `<div class="wt-pages">${wt.pages.map(p => `<img src="${p}" alt="" loading="lazy">`).join("")}</div>`
-      : `<p class="muted">웹툰은 현재 제작 중이에요. 조금만 기다려 주세요.</p>`);
-    show(wtDlg);
-  });
-  wtDlg.addEventListener("click", e => { if (e.target === wtDlg) wtDlg.close(); });
-
-  /* ---------- 공통 조각 ---------- */
-  const dot = c => c.revealed
-    ? `<span class="dot"><img src="${c.avatar}" alt="${c.name}"></span>`
-    : `<span class="dot">?</span>`;
-
-  const card = c => c.revealed
-    ? `<article class="card clickable" data-char="${c.id}" tabindex="0" role="button" aria-label="${c.name} 표정 보기">
-         <div class="avatar"><img src="${c.avatar}" alt="${c.name}" loading="lazy"></div>
-         <h4>${c.name}</h4>
-         <ul class="tags">${(c.tags || []).map(t => `<li>${t}</li>`).join("")}</ul>
-         <p class="note">눌러서 표정 보기</p>
-       </article>`
-    : `<article class="card locked">
-         <div class="avatar">?</div>
-         <h4>???</h4>
-         <p class="note">기록 열람 제한</p>
-       </article>`;
-
-  /* ---------- 배치도 ---------- */
-  const plan = $("#plan");
-  let html = "";
-  cells.forEach(r => {
-    const rs = inRoom(r.id);
-    html += `<button class="tile room ${r.tone}" style="grid-area:r${r.id}" data-room="${r.id}" aria-label="${r.title} 열기">
-      <span class="bars"></span>
-      <span><span class="no">${r.id}</span><br><span class="meta">수감 ${rs.length}명</span></span>
-      <span class="occ">${rs.map(dot).join("")}</span>
-      <span class="door"></span>
-    </button>`;
-  });
-  html += `<div class="hall" style="grid-area:hall">복 도</div>`;
-  DATA.rooms.filter(r => r.kind === "office").forEach(r => {
-    html += `<button class="tile office" style="grid-area:${r.id}" data-room="${r.id}" aria-label="${r.title} 열기">
-      <span class="bars"></span>
-      <span><span class="name">${r.title}</span><br><span class="meta">호명된 순서대로, 한 명씩</span></span>
-      <span class="door"></span>
-    </button>`;
-  });
-  html += `<div class="tile gate" style="grid-area:gate">
-      <span><span class="name">출입구</span><br><span class="meta"><i class="pulse"></i>정오, 새로운 입소자 도착 예정</span></span>
-    </div>`;
-  plan.innerHTML = html;
-
-  const dlg = $("#dlg"), body = $("#dlgBody");
-  function openRoom(id) {
-    const r = DATA.rooms.find(x => x.id === id);
-    if (!r) return;
-    let inner = `<p class="eyebrow">${r.kind === "office" ? "FACILITY" : "CELL"}</p><h3>${r.title}</h3><p>${r.desc}</p>`;
-    if (r.kind === "cell") {
-      const rs = inRoom(id);
-      inner += `<h4>수감자 ${rs.length}명</h4><div class="cards">${rs.map(card).join("")}</div>`;
-    } else if (r.note) {
-      inner += `<p class="muted">${r.note}</p>`;
-    }
-    body.innerHTML = inner;
-    show(dlg);
+  /* 첫 화면: 한 명씩 불이 켜지는 점호 */
+  const slits = $("#slits"), roll = $("#rollcall");
+  slits.innerHTML = C.map((c, i) =>
+    `<button class="slit${c.art ? " hasart" : ""}" type="button" data-open="${c.id}" data-i="${i}" style="${tint(c)}" aria-label="${esc(c.name)}, ${esc(c.title)} 기록부 열기">
+      ${c.art ? `<img src="${src(c, "neutral")}" alt="" style="object-position:${c.focus || "50% 30%"}">` : sig(c)}
+      <span class="who">${esc(c.name)}</span></button>`).join("");
+  const doors = [...slits.children];
+  let lit = -1, hover = false;
+  function light(i) {
+    lit = i;
+    doors.forEach((d, k) => d.classList.toggle("lit", k === i));
+    roll.textContent = C[i].title;
+    roll.style.color = C[i].color;
   }
-  plan.addEventListener("click", e => {
-    const t = e.target.closest("[data-room]");
-    if (t) openRoom(t.dataset.room);
+  light(0);
+  if (!calm) setInterval(() => {
+    if (!hover && !document.hidden && scrollY < innerHeight) light((lit + 1) % C.length);
+  }, 2600);
+  slits.addEventListener("pointerover", e => {
+    const d = e.target.closest(".slit");
+    if (d && e.pointerType === "mouse") { hover = true; light(+d.dataset.i); }
   });
-  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  slits.addEventListener("pointerleave", () => { hover = false; });
+  slits.addEventListener("focusin", e => {
+    const d = e.target.closest(".slit");
+    if (d && d.matches(":focus-visible")) { hover = true; light(+d.dataset.i); }
+  });
+  slits.addEventListener("focusout", () => { hover = false; });
 
-  /* ---------- 인물 섹션 ---------- */
-  $("#residentsWrap").innerHTML = cells.map(r => {
-    const rs = inRoom(r.id);
-    return `<div class="group"><h3>${r.title}<span>${rs.length}명</span></h3><div class="cards">${rs.map(card).join("")}</div></div>`;
-  }).join("");
+  /* 배치도 */
+  $("#planGrid").innerHTML = DATA.rooms.map(r =>
+    `<div class="cell"><h3>${esc(r.title)}</h3><p>${esc(r.desc)}</p><div class="beds">` +
+    C.filter(c => c.room === r.id).map(c =>
+      `<button class="bed" type="button" data-open="${c.id}" style="${tint(c)}">` +
+      (c.art ? `<img src="${src(c, "neutral")}" alt="" loading="lazy" style="object-position:${c.focus}">` : sig(c)) +
+      `<span><b>${esc(c.name)}</b><small>${esc(c.title)}</small></span></button>`).join("") +
+    `</div></div>`).join("") +
+    `<div class="hall">복도</div>
+     <div class="office"><h3>상담실</h3><p>호명된 순서대로 한 명씩. 닫힌 문이 처음 열리는 자리.</p></div>
+     <div class="gate"><h3>출입구</h3><p>교화가 끝난 뒤의 문.</p></div>`;
 
-  /* ---------- 인물 팝업: 표정 넘기기 ---------- */
-  const charDlg = $("#charDlg"), charBody = $("#charBody");
-  const st = { c: null, key: null };
-  /* 공통 표정 10종 + 캐릭터 고유 표정(c.extras) */
-  const exprList = c => DATA.expressions.concat(c.extras || []);
-  const unlocked = c => exprList(c).filter(e => c.expressions && c.expressions[e.key]);
-  const labelOf = (c, k) => (exprList(c).find(e => e.key === k) || {}).label || "";
+  /* 기록부 */
+  const rec = $("#record"), art = $("#art"), exprs = $("#exprs"), rail = $("#rail");
+  let cur = null, ex = 0;
+  rail.innerHTML = C.map(c =>
+    `<button type="button" role="tab" data-tab="${c.id}" style="${tint(c)}" aria-label="${esc(c.name)}">${sig(c)}${esc(given(c))}</button>`).join("");
 
-  function paintChar() {
-    const c = st.c, keys = unlocked(c).map(e => e.key);
-    const multi = keys.length > 1;
-    charBody.innerHTML = `
-      <p class="eyebrow">${roomTitle(c.room)}</p>
-      <h3>${c.name}</h3>
-      <ul class="tags">${(c.tags || []).map(t => `<li>${t}</li>`).join("")}</ul>
-      <div class="viewer">
-        <img src="${c.expressions[st.key]}" alt="${c.name} · ${labelOf(c, st.key)}">
-        <span class="cap">${c.name} · ${labelOf(c, st.key)}</span>
-        ${multi ? `<button class="navbtn prev" data-step="-1" aria-label="이전 표정">‹</button><button class="navbtn next" data-step="1" aria-label="다음 표정">›</button>` : ""}
-      </div>
-      <div class="thumbs">${exprList(c).map(e => {
-        const src = c.expressions && c.expressions[e.key];
-        return src
-          ? `<button class="thumb ${e.key === st.key ? "on" : ""} ${e.extra ? "extra" : ""}" data-k="${e.key}" aria-label="${e.label}"><img src="${src}" alt="${e.label}"><span>${e.label}</span></button>`
-          : `<button class="thumb locked" disabled aria-label="${e.label} (준비 중)"><span>${e.label}</span></button>`;
-      }).join("")}</div>
-      <p class="note-line">${c.note || ""}</p>`;
+  function setExpr(i) {
+    ex = (i + X.length) % X.length;
+    const x = X[ex];
+    art.innerHTML = cur.art
+      ? `<img src="${src(cur, x.key)}" alt="${esc(cur.name)}, ${esc(x.label)}">`
+      : `${sig(cur)}<p class="wait">${esc(x.label)} 이미지 준비 중</p>`;
+    [...exprs.children].forEach((el, k) => el.setAttribute("aria-pressed", k === ex));
   }
-  function openChar(id) {
-    const c = chars.find(x => x.id === id);
-    if (!c || !c.revealed || !c.expressions) return;
-    st.c = c;
-    st.key = (unlocked(c)[0] || {}).key;
-    paintChar();
-    if (dlg.open) dlg.close();
-    show(charDlg);
+  function openChar(id, o) {
+    const c = C.find(v => v.id === id);
+    if (!c) return;
+    const jump = o && o.jump;
+    cur = c;
+    rec.style.cssText = tint(c);
+    [...rail.children].forEach(t => {
+      const on = t.dataset.tab === id;
+      t.setAttribute("aria-selected", on);
+      t.tabIndex = on ? 0 : -1;
+      if (on && rail.scrollWidth > rail.clientWidth)
+        rail.scrollTo({ left: t.offsetLeft - rail.clientWidth / 2 + 33, behavior: calm ? "auto" : "smooth" });
+    });
+    const rows = Object.entries(c.profile || {}).filter(([, v]) => v);
+    $("#file").innerHTML =
+      `<p class="ti">${esc(c.title)}</p><h2>${esc(c.name)}</h2>` +
+      (c.quote ? `<blockquote>“${esc(c.quote)}”</blockquote>` : "") +
+      `<dl><div><dt>호실</dt><dd>${esc((DATA.rooms.find(r => r.id === c.room) || {}).title || "불명")}</dd></div>` +
+      rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("") +
+      `<div><dt>트라우마</dt><dd class="black"><i></i><i></i><small>기록으로는 열람할 수 없음. 본인이 스스로 말할 때까지.</small></dd></div></dl>`;
+    exprs.innerHTML = X.map((x, i) =>
+      `<button type="button" data-ex="${i}"${c.art ? ' class="pic"' : ""}>` +
+      (c.art ? `<img src="${src(c, x.key)}" alt="" loading="lazy">` : "") + `<span>${esc(x.label)}</span></button>`).join("");
+    setExpr(0);
+    fx.start(c);
+    if (jump) {
+      history.replaceState(null, "", "#" + id);
+      rec.scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+    }
   }
   document.addEventListener("click", e => {
-    const t = e.target.closest("[data-char]");
-    if (t) openChar(t.dataset.char);
+    const t = e.target.closest("[data-open]");
+    if (t) openChar(t.dataset.open, { jump: true });
   });
-  document.addEventListener("keydown", e => {
-    if ((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches("[data-char]")) {
-      e.preventDefault(); openChar(e.target.dataset.char);
+  rail.addEventListener("click", e => { const t = e.target.closest("[data-tab]"); if (t) openChar(t.dataset.tab); });
+  rail.addEventListener("keydown", e => {
+    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+    if (!d) return;
+    const n = C[(C.indexOf(cur) + d + C.length) % C.length];
+    openChar(n.id);
+    rail.querySelector(`[data-tab="${n.id}"]`).focus();
+  });
+  exprs.addEventListener("click", e => { const t = e.target.closest("[data-ex]"); if (t) setExpr(+t.dataset.ex); });
+  $(".prev").onclick = () => setExpr(ex - 1);
+  $(".next").onclick = () => setExpr(ex + 1);
+  let sx = null;
+  const stage = $("#stage");
+  stage.addEventListener("pointerdown", e => { sx = e.target.closest(".arrow") ? null : e.clientX; });
+  addEventListener("pointerup", e => {
+    if (sx === null) return;
+    const d = e.clientX - sx; sx = null;
+    if (Math.abs(d) > 45) setExpr(ex + (d < 0 ? 1 : -1));
+  });
+  addEventListener("pointercancel", () => { sx = null; });
+  stage.addEventListener("dragstart", e => e.preventDefault());
+
+  /* 문양 입자 */
+  const fx = (function () {
+    const cv = $("#fx"), g = cv.getContext("2d");
+    const down = { yukina: 1, miori: 1, kokoro: -1, akari: -1 };
+    let ps = [], stamp = null, on = false, raf = 0, dir = 0;
+    function makeStamp(c) {
+      const s = document.createElement("canvas"); s.width = s.height = 64;
+      const im = new Image();
+      im.onload = () => { s.getContext("2d").drawImage(im, 0, 0, 64, 64); stamp = s; };
+      im.src = "data:image/svg+xml," + encodeURIComponent(
+        `<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 100 100" fill="${c.color}" color="${c.color}">${EMBLEMS[c.id] || ""}</svg>`);
     }
-    if (charDlg.open && (e.key === "ArrowLeft" || e.key === "ArrowRight")) step(e.key === "ArrowRight" ? 1 : -1);
-  });
-  function step(d) {
-    const keys = unlocked(st.c).map(e => e.key);
-    if (keys.length < 2) return;
-    const i = keys.indexOf(st.key);
-    st.key = keys[(i + d + keys.length) % keys.length];
-    paintChar();
+    function size() { cv.width = cv.clientWidth; cv.height = cv.clientHeight; }
+    function frame() {
+      raf = 0;
+      if (!on) return;
+      g.clearRect(0, 0, cv.width, cv.height);
+      if (stamp) ps.forEach(p => {
+        p.t += p.s;
+        p.y += dir * p.v; p.x += Math.sin(p.t) * .25; p.r += p.w;
+        if (p.y > 1.1 * cv.height) p.y = -30;
+        if (p.y < -40) p.y = cv.height + 30;
+        g.save(); g.globalAlpha = p.o * (.55 + .45 * Math.sin(p.t * 1.7));
+        g.translate(p.x, p.y); g.rotate(p.r);
+        g.drawImage(stamp, -p.z / 2, -p.z / 2, p.z, p.z); g.restore();
+      });
+      raf = requestAnimationFrame(frame);
+    }
+    if (!calm) new IntersectionObserver(es => {
+      on = es[0].isIntersecting;
+      if (on && !raf) raf = requestAnimationFrame(frame);
+    }).observe(cv);
+    addEventListener("resize", size);
+    return { start(c) {
+      if (calm) return;
+      size(); stamp = null; dir = down[c.id] || 0; makeStamp(c);
+      const R = Math.random;
+      ps = Array.from({ length: 22 }, () => ({ x: R() * cv.width, y: R() * cv.height, z: 6 + R() * 18, v: .2 + R() * .5,
+        o: .2 + R() * .5, t: R() * 6, s: .006 + R() * .016, r: dir ? R() * 6 : 0, w: dir ? (R() - .5) * .012 : 0 }));
+    } };
+  })();
+
+  /* 속마음 읽기 */
+  const toggle = $(".mind-toggle"), root = document.documentElement, worldSub = $("#worldSub");
+  function mind(on) {
+    root.classList.toggle("mind", on);
+    toggle.setAttribute("aria-pressed", on);
+    document.querySelectorAll(".official").forEach(p => p.setAttribute("aria-hidden", on));
+    document.querySelectorAll(".truth").forEach(p => p.setAttribute("aria-hidden", !on));
+    worldSub.textContent = on ? "기록 아래에 묻힌 말들이 들립니다."
+      : root.classList.contains("known") ? "속마음 읽기를 켜면 다르게 읽힙니다." : "정부 공식 기록.";
   }
-  charBody.addEventListener("click", e => {
-    const s = e.target.closest("[data-step]");
-    if (s) return step(+s.dataset.step);
-    const k = e.target.closest("[data-k]");
-    if (k) { st.key = k.dataset.k; paintChar(); }
-  });
-  charDlg.addEventListener("click", e => { if (e.target === charDlg) charDlg.close(); });
+  function learn() {
+    if (root.classList.contains("known")) return;
+    root.classList.add("known");
+    toggle.hidden = false;
+    $("#holdAfter").textContent = "이제 들립니다. 위쪽 스위치로 언제든 켜고 끌 수 있습니다.";
+    mind(true);
+  }
+  $("#docs").innerHTML = DATA.world.map((w, i) =>
+    `<li style="--i:${i}"><h3>${esc(w.head)}</h3><div class="both"><p class="official">${esc(w.official)}</p><p class="truth">${esc(w.truth)}</p></div></li>`).join("");
+  toggle.onclick = () => mind(!root.classList.contains("mind"));
+  const hold = $("#hold"); let timer = 0;
+  const up = () => { clearTimeout(timer); hold.classList.remove("down"); };
+  hold.addEventListener("pointerdown", e => { if (e.button) return; hold.classList.add("down"); timer = setTimeout(learn, 900); });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(n => hold.addEventListener(n, up));
+  hold.addEventListener("contextmenu", e => e.preventDefault());
+  hold.addEventListener("click", e => { if (e.detail === 0) learn(); });
+  mind(false);
+
+  /* 웹툰 */
+  if (DATA.webtoon && DATA.webtoon.length) {
+    $("#webtoon").hidden = false;
+    $("#wt").innerHTML = DATA.webtoon.map(p => `<img src="${p}" alt="" loading="lazy">`).join("");
+  }
+
+  /* 주소 뒤에 #suzu 처럼 붙이면 그 인물이 바로 열림 */
+  const byHash = () => { const id = location.hash.slice(1); return C.some(c => c.id === id) ? id : null; };
+  openChar(byHash() || C[0].id, { jump: !!byHash() });
+  addEventListener("hashchange", () => { if (byHash()) openChar(byHash(), { jump: true }); });
 })();

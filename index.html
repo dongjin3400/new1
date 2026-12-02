@@ -4,132 +4,103 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>영창마법소녀 일일기록</title>
-  <meta name="description" content="도망친 마법소녀들이 갇힌 영창. 당신에게 맡겨진 일은, 그녀들을 다시 세상으로 돌려보내는 것.">
+  <meta name="description" content="도망친 마법소녀들이 갇힌 영창. 그녀들의 속마음은, 당신에게만 들린다.">
+  <meta name="theme-color" content="#0e0f17">
   <meta property="og:title" content="영창마법소녀 일일기록">
-  <meta property="og:description" content="도망친 마법소녀들이 갇힌 영창. 당신에게 맡겨진 일은, 그녀들을 다시 세상으로 돌려보내는 것.">
+  <meta property="og:description" content="도망친 마법소녀들이 갇힌 영창. 그녀들의 속마음은, 당신에게만 들린다.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='52'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23b48cff' d='M50 4 58 42 96 50 58 58 50 96 42 58 4 50 42 42Z'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Jua&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Nanum+Pen+Script&family=Song+Myung&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <a class="skip" href="#story">본문으로 건너뛰기</a>
 
   <header class="nav">
-    <a class="brand" href="#top">✦ <span id="brandA"></span> <em id="brandB"></em></a>
-    <nav>
-      <a href="#top">홈</a>
-      <a href="#start">시작</a>
-      <a href="#world">세계관</a>
-      <a href="#map">배치도</a>
-      <a href="#residents">인물</a>
+    <a class="brand" href="#top"></a>
+    <nav aria-label="목차">
+      <a href="#story">시작</a><a href="#plan">배치도</a><a href="#record">입소자</a><a href="#world">세계관</a>
     </nav>
-    <a class="cta-top" id="ctaTop" href="#" target="_blank" rel="noopener">크랙에서 플레이</a>
+    <button class="mind-toggle" type="button" aria-pressed="false" hidden><i aria-hidden="true"></i><span>속마음 읽기</span></button>
+    <a class="play" data-play></a>
   </header>
 
   <main>
-    <!-- HERO -->
     <section id="top" class="hero">
-      <div class="hero-text">
-        <p class="dateline" id="dateline"></p>
-        <h1 class="logo" id="logo"></h1>
-        <p class="tagline" id="tagline"></p>
-        <p class="lead">도망친 마법소녀들이 갇힌 영창.<br>당신에게 맡겨진 일은, 그녀들을 다시 세상으로 돌려보내는 것.</p>
-        <div class="stats" id="stats"></div>
-        <div class="cta">
-          <a class="btn primary" id="ctaHero" href="#" target="_blank" rel="noopener">크랙에서 플레이</a>
-          <a class="btn" href="#residents">인물 보기</a>
+      <div class="slits" id="slits"></div>
+      <div class="hero-copy">
+        <p class="rollcall" id="rollcall" aria-hidden="true"></p>
+        <h1 id="logo"></h1>
+        <p class="lead">도망친 마법소녀들이 갇힌 영창.<br>그녀들의 속마음은, 당신에게만 들린다.</p>
+        <a class="play big" data-play></a>
+      </div>
+    </section>
+
+    <section id="story" class="wrap story">
+      <h2>맑은 하늘 아래,<br>닫힌 문 너머의 소녀들</h2>
+      <div class="story-body">
+        <p>각자의 사정으로 세상에서 도망치려 한 마법소녀들이 이곳에 갇혀 있다. 당신에게 맡겨진 일은 그녀들을 상담하고, 교화시켜, 다시 사회로 돌려보내는 것.</p>
+        <p>마법소녀의 힘은 정신력을 담보로 한다. 마음을 열지 못하면 증상은 격화되고, 바닥난 마음은 죽음을, 죽음은 <b>마녀</b>를 부른다.</p>
+        <p>그러니 천천히. 다그치지 말고, 놓치지도 말고.</p>
+      </div>
+    </section>
+
+    <section id="secret" class="secret">
+      <div class="wrap">
+        <p class="stamp">제0급 기밀</p>
+        <div class="secret-text" id="secretText">
+          <p>당신에게는 누구에게도 말하지 않은 비밀이 있다.</p>
+          <p class="redact"><span>당신은 사람의 속마음을 읽을 수 있다.</span></p>
         </div>
-      </div>
-      <div class="wt">
-        <p class="wt-label">세계관 웹툰</p>
-        <button class="wt-card" id="wtCard" aria-label="세계관 웹툰 열기"></button>
-        <p class="wt-cap"><b id="wtHint"></b><span>세계관 웹툰</span></p>
+        <button class="hold" id="hold" type="button"><span class="fill" aria-hidden="true"></span><b>길게 눌러 열람</b></button>
+        <p class="hold-after" id="holdAfter" role="status"></p>
       </div>
     </section>
 
-    <!-- START -->
-    <section id="start" class="section">
-      <p class="eyebrow">START</p>
-      <h2>점호가 끝난 아침</h2>
-      <p class="sub">이야기는 영창의 아침 점호에서 시작돼요.</p>
-      <div class="timeline">
-        <article><span class="n">01</span><h3>아침 점호</h3>
-          <p>맑은 하늘이 얄미운 아침. 당신은 수감번호를 하나씩 부르며 입소자들의 대답을 확인한다.</p></article>
-        <article><span class="n">02</span><h3>상담실로</h3>
-          <p>점호가 끝나면 부른 순서대로 한 명씩 상담실로 불려 온다. 닫힌 문이 처음 열리는 자리.</p></article>
-        <article class="hl"><span class="n">03</span><h3>첫 번째 대화</h3>
-          <p>가장 먼저 불린 입소자와의 대화가 이야기의 첫 장면이 된다.</p></article>
-      </div>
-    </section>
-
-    <!-- WORLD -->
-    <section id="world" class="section">
-      <p class="eyebrow">WORLD</p>
-      <h2>세계관</h2>
-      <p class="sub">하늘에서 떨어진 에너지가 세상을 바꿨고, 그 끝에 영창이 있었어요.</p>
-      <div class="timeline">
-        <article><span class="n">01</span><h3>항성 A-175 격추</h3>
-          <p>서기 3000년이 지나 고도의 문명에 이른 인류는, 지구를 향해 날아오던 초유의 크기를 가진 항성 A-175를 격추시킨다.</p></article>
-        <article><span class="n">02</span><h3>에너지 bh3</h3>
-          <p>파괴된 항성은 지구 곳곳에 에너지를 흩뿌렸고, 훗날 이 에너지는 원소번호 bh3으로 명명된다.</p></article>
-        <article><span class="n">03</span><h3>마법소녀의 탄생</h3>
-          <p>특정 세대의 여성이 bh3와 장기간 접촉해 몸에 동화되면 마법소녀가 된다는 사실이 밝혀진다.</p></article>
-        <article><span class="n">04</span><h3>마녀화</h3>
-          <p>마법소녀가 죽으면 몸에 동화된 에너지의 배열이 바뀌어, 죽기 전 가장 강했던 욕망의 모습으로 다시 만들어진다. 이것이 마녀화다.</p></article>
-        <article><span class="n">05</span><h3>마법소녀 협회</h3>
-          <p>강력한 상위 마법소녀들은 국가와 손잡고 협회를 세웠고, 마법소녀들은 협회의 이름 아래 국가의 용병처럼 쓰이게 된다.</p></article>
-        <article class="hl"><span class="n">06</span><h3>영창</h3>
-          <p>진실을 알고 도망친 소녀들은 영창에 갇힌다. 죽이면 마녀가 되고, 살리자니 진실을 알아버린 그녀들. 교화의 여부는 당신에게 맡겨진다.</p></article>
-      </div>
-    </section>
-
-    <!-- MAP -->
-    <section id="map" class="section">
-      <p class="eyebrow">FLOOR PLAN</p>
+    <section id="plan" class="wrap">
       <h2>영창 배치도</h2>
-      <p class="sub">호실을 눌러서 안에 누가 있는지 확인해 보세요. 아직 공개되지 않은 입소자는 <b>???</b>로 표시돼요.</p>
-      <div class="plan" id="plan"></div>
-      <ul class="legend">
-        <li><i class="lg c1"></i>호실 (수감 인원 2 · 2 · 2 · 1)</li>
-        <li><i class="lg off"></i>상담실</li>
-        <li><i class="lg gate"></i>출입구</li>
-      </ul>
+      <p class="sub">이름을 누르면 기록부가 열립니다.</p>
+      <div class="plan" id="planGrid"></div>
     </section>
 
-    <!-- RESIDENTS -->
-    <section id="residents" class="section">
-      <p class="eyebrow">RESIDENTS</p>
-      <h2>영창에 남은 이름들</h2>
-      <p class="sub">카드를 누르면 표정을 넘겨 볼 수 있어요. 총 7명, 한 명씩 공개됩니다.</p>
-      <div id="residentsWrap"></div>
+    <section id="record" class="record" aria-label="입소자 기록부">
+      <div class="rail" id="rail" role="tablist" aria-label="입소자 선택"></div>
+      <div class="rec">
+        <div class="stage" id="stage">
+          <canvas id="fx" aria-hidden="true"></canvas>
+          <div class="art" id="art"></div>
+          <p class="thought">속마음은 상담실에서만 들린다.</p>
+          <button class="arrow prev" type="button" aria-label="이전 표정">‹</button>
+          <button class="arrow next" type="button" aria-label="다음 표정">›</button>
+        </div>
+        <div class="file" id="file" role="tabpanel" aria-live="polite"></div>
+        <div class="exprs" id="exprs" role="group" aria-label="표정 선택"></div>
+      </div>
+    </section>
+
+    <section id="world" class="wrap">
+      <h2>세계는 이렇게 기록되어 있다</h2>
+      <p class="sub" id="worldSub"></p>
+      <ol class="docs" id="docs"></ol>
+    </section>
+
+    <section id="webtoon" class="wrap" hidden>
+      <h2>세계관 웹툰</h2>
+      <div class="wt" id="wt"></div>
+    </section>
+
+    <section class="end">
+      <p>점호가 끝났다. 이제 첫 번째 이름을 부를 차례다.</p>
+      <a class="play big" data-play></a>
     </section>
   </main>
 
   <footer>
-    <p>✦ <span id="footTitle"></span> · 세계관 기록 · 등장인물은 모두 성인입니다.</p>
-    <p class="tiny">제작 중인 작품이며 설정과 내용은 변경될 수 있어요.</p>
+    <p><span id="footTitle"></span> · 등장인물은 모두 성인입니다.</p>
+    <p>제작 중인 작품이며 설정과 내용은 변경될 수 있습니다.</p>
   </footer>
-
-  <!-- 호실 팝업 -->
-  <dialog id="dlg" aria-label="호실 정보">
-    <form method="dialog"><button class="close" aria-label="닫기">✕</button></form>
-    <div id="dlgBody"></div>
-  </dialog>
-
-  <!-- 인물 팝업 (표정 넘기기) -->
-  <dialog id="charDlg" aria-label="인물 정보">
-    <form method="dialog"><button class="close" aria-label="닫기">✕</button></form>
-    <div id="charBody"></div>
-  </dialog>
-
-  <!-- 웹툰 팝업 -->
-  <dialog id="wtDlg" class="wide" aria-label="세계관 웹툰">
-    <form method="dialog"><button class="close" aria-label="닫기">✕</button></form>
-    <div id="wtBody"></div>
-  </dialog>
 
   <script src="data.js"></script>
   <script src="script.js"></script>

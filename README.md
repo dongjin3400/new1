@@ -1,22 +1,19 @@
 # 영창마법소녀 일일기록
 
-작품 홍보 + 설정 갤러리 사이트입니다. 설치나 빌드 없이 정적 파일만으로 동작해요.
+크랙 작품 소개 사이트입니다. 설치나 빌드 없이 정적 파일만으로 동작해요.
 
 ## 파일 구성
-- `index.html` : 페이지 뼈대와 세계관 · 프롤로그 글
-- `data.js` : **제목 · 호실 · 캐릭터 · 표정 · 웹툰 · 크랙 링크 (자주 고치는 파일)**
-- `style.css` : 파스텔 스타일
-- `script.js` : 배치도 · 팝업 · 갤러리 동작
+- `data.js` : **인물 · 세계관 글 · 크랙 링크 (자주 고치는 파일)**
+- `index.html` / `style.css` / `script.js` : 뼈대 / 스타일 / 동작
 - `assets/` : 이미지
 
 ## 자주 하는 수정
-- **캐릭터 공개**: `data.js`에서 해당 캐릭터의 `revealed`를 `true`로 바꾸고 `name`, `avatar`, `tags`를 채우면 배치도 · 입소자 카드가 바로 바뀝니다.
-- **표정 이미지 추가**: 이미지를 `assets/`에 넣고 `expressions` 안에 `smile: "assets/파일명.webp"`처럼 한 줄 추가하면 갤러리의 잠금이 풀립니다.
-- **크랙 링크**: `crackUrl`에 주소를 넣으면 상단 · 히어로의 '크랙 공개 예정' 버튼이 '크랙에서 플레이'로 바뀝니다.
-- **웹툰**: `webtoon.cover`(표지)와 `webtoon.pages`(컷 이미지 목록)를 채우면 표지 카드가 열립니다.
-- **로고 이미지**: `logo`에 경로를 넣으면 글자 로고 대신 표시됩니다.
-- **작품 제목**: `data.js`의 `title`.
+- **이미지 넣기**: `assets/아이디-표정.webp` 이름으로 10장을 넣고 `data.js`에서 그 인물의 `art`를 `true`로 바꿉니다.
+  - 아이디: `suzu` `yukina` `akari` `miori` `kokoro` `hikari` `tsukino`
+  - 표정: `neutral` `smile` `happy` `sad` `angry` `flustered` `surprised` `disgust` `breakdown` `affection`
+- **성격 · 외모 · 특이사항**: `profile`의 빈 칸을 채우면 나타납니다. 빈 칸은 숨겨져요.
+- **크랙 링크**: `crackUrl`에 주소를 넣으면 버튼이 켜집니다.
+- **인물 바로가기**: 주소 뒤에 `#suzu`처럼 아이디를 붙이면 그 인물이 바로 열립니다.
 
 ## 배포 (GitHub Pages)
-저장소 Settings → Pages → Branch를 `main` / `(root)`로 설정하면
-`https://<계정>.github.io/<저장소>/` 주소로 열립니다.
+Settings → Pages → Branch를 `main` / `(root)`로 설정합니다.
