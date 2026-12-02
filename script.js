@@ -221,10 +221,34 @@
   mind(false);
 
   /* 웹툰 */
-  if (DATA.webtoon && DATA.webtoon.length) {
-    $("#webtoon").hidden = false;
-    $("#wt").innerHTML = DATA.webtoon.map(p => `<img src="${p}" alt="" loading="lazy">`).join("");
+  const W = DATA.webtoon || [], wt = $("#wt"), reader = $("#reader"), readerBody = $("#readerBody");
+  const cut = (n, k) => `assets/wt${n + 1}-${String(k).padStart(2, "0")}.${W[n].ext || "webp"}`;
+  $("#wtSub").textContent = W.length ? "회차를 누르면 이어서 볼 수 있습니다." : "첫 화를 그리는 중입니다.";
+  if (W.length) {
+    wt.className = "eps";
+    wt.innerHTML = W.map((e, n) =>
+      `<button class="ep" type="button" data-ep="${n}"><img src="${esc(e.thumb || cut(n, 1))}" alt="" loading="lazy">` +
+      `<span><small>${n + 1}화</small><b>${esc(e.title)}</b></span></button>`).join("");
+  } else {
+    wt.className = "eps-wait";
+    wt.innerHTML = ["102", "counsel", "104"].map(p => `<i style="--p:url('assets/place-${p}-bg.webp')"></i>`).join("") + "<p>준비 중</p>";
   }
+  let epNow = 0;
+  function openEp(n) {
+    epNow = n;
+    $("#readerTitle").textContent = `${n + 1}화. ${W[n].title}`;
+    readerBody.innerHTML = Array.from({ length: W[n].cuts }, (_, k) =>
+      `<img src="${esc(cut(n, k + 1))}" alt="${n + 1}화 ${k + 1}번째 장면"${k > 2 ? ' loading="lazy"' : ""}>`).join("");
+    $(".reader-prev").disabled = n === 0;
+    $(".reader-next").disabled = n === W.length - 1;
+    if (!reader.open) reader.showModal();
+    reader.scrollTop = 0;
+  }
+  wt.addEventListener("click", e => { const t = e.target.closest("[data-ep]"); if (t) openEp(+t.dataset.ep); });
+  $(".reader-prev").onclick = () => openEp(epNow - 1);
+  $(".reader-next").onclick = () => openEp(epNow + 1);
+  $(".reader-close").onclick = () => reader.close();
+  reader.addEventListener("close", () => { readerBody.innerHTML = ""; });
 
   /* 주소 뒤에 #suzu 처럼 붙이면 그 인물이 바로 열림 */
   const byHash = () => { const id = location.hash.slice(1); return C.some(c => c.id === id) ? id : null; };
