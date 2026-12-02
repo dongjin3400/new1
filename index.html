@@ -61,7 +61,7 @@
 
     <section id="plan" class="wrap">
       <h2>영창 배치도</h2>
-      <p class="sub">이름을 누르면 기록부가 열립니다.</p>
+      <p class="sub">방을 누르면 방 안이, 이름을 누르면 기록부가 열립니다.</p>
       <div class="plan" id="planGrid"></div>
     </section>
 
@@ -101,6 +101,11 @@
     <p><span id="footTitle"></span> · 등장인물은 모두 성인입니다.</p>
     <p>제작 중인 작품이며 설정과 내용은 변경될 수 있습니다.</p>
   </footer>
+
+  <dialog class="scene" id="scene" aria-labelledby="sceneTitle">
+    <img id="sceneImg" alt="">
+    <div class="scene-cap"><div><h2 id="sceneTitle"></h2><p id="sceneDesc"></p></div><button class="scene-close" type="button">닫기</button></div>
+  </dialog>
 
   <script src="data.js"></script>
   <script src="script.js"></script>

@@ -17,6 +17,7 @@ const DATA = {
     { id: "103", title: "103호", desc: "문틈으로 늘 작은 불빛이 새어 나오는 방." },
     { id: "104", title: "104호", desc: "복도 끝의 독방. 침대는 하나뿐이다." }
   ],
+  office: { id: "counsel", title: "상담실", desc: "호명된 순서대로 한 명씩. 닫힌 문이 처음 열리는 자리." },
 
   characters: [
     { id: "suzu", name: "호시노 스즈", title: "뭇별의 마법소녀", room: "101",

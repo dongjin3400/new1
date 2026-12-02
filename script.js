@@ -52,16 +52,33 @@
   slits.addEventListener("focusout", () => { hover = false; });
 
   /* 배치도 */
+  const places = [...DATA.rooms, DATA.office];
+  const door = r => `<h3><button class="view" type="button" data-scene="${r.id}" aria-label="${esc(r.title)} 풍경 보기">` +
+    `<img src="assets/place-${r.id}-bg.webp" alt="" width="800" height="400" loading="lazy"><span>${esc(r.title)}</span></button></h3>`;
   $("#planGrid").innerHTML = DATA.rooms.map(r =>
-    `<div class="cell"><h3>${esc(r.title)}</h3><p>${esc(r.desc)}</p><div class="beds">` +
+    `<div class="cell">${door(r)}<p>${esc(r.desc)}</p><div class="beds">` +
     C.filter(c => c.room === r.id).map(c =>
       `<button class="bed" type="button" data-open="${c.id}" style="${tint(c)}">` +
       (c.art ? `<img src="${src(c, "neutral")}" alt="" loading="lazy" style="object-position:${c.focus}">` : sig(c)) +
       `<span><b>${esc(c.name)}</b><small>${esc(c.title)}</small></span></button>`).join("") +
     `</div></div>`).join("") +
     `<div class="hall">복도</div>
-     <div class="office"><h3>상담실</h3><p>호명된 순서대로 한 명씩. 닫힌 문이 처음 열리는 자리.</p></div>
+     <div class="office">${door(DATA.office)}<p>${esc(DATA.office.desc)}</p></div>
      <div class="gate"><h3>출입구</h3><p>교화가 끝난 뒤의 문.</p></div>`;
+
+  /* 방 풍경 */
+  const scene = $("#scene");
+  document.addEventListener("click", e => {
+    const t = e.target.closest("[data-scene]");
+    const r = t && places.find(p => p.id === t.dataset.scene);
+    if (!r) return;
+    $("#sceneImg").src = `assets/place-${r.id}.webp`;
+    $("#sceneImg").alt = `${r.title} 풍경`;
+    $("#sceneTitle").textContent = r.title;
+    $("#sceneDesc").textContent = r.desc;
+    scene.showModal();
+  });
+  scene.addEventListener("click", e => { if (e.target === scene || e.target.closest(".scene-close")) scene.close(); });
 
   /* 기록부 */
   const rec = $("#record"), art = $("#art"), exprs = $("#exprs"), rail = $("#rail");
