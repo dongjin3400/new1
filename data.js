@@ -9,7 +9,7 @@
    ============================================================ */
 const DATA = {
   title: ["마법소녀수용소", "일일기록"],
-  crackUrl: "",
+  crackUrl: "https://crack.wrtn.ai/detail/6b0cf5dc21f4f08990d8cef9",
 
   rooms: [
     { id: "101", title: "101호", desc: "복도 첫 번째 방. 창으로 아침 햇살이 가장 먼저 들어온다." },
