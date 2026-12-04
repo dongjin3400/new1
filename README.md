@@ -13,7 +13,6 @@
   - 표정: `neutral` `smile` `happy` `sad` `angry` `flustered` `surprised` `disgust` `breakdown` `affection`
 - **성격 · 외모 · 특이사항**: `profile`의 빈 칸을 채우면 나타납니다. 빈 칸은 숨겨져요.
 - **방 풍경**: `assets/place-호실.webp`(눌렀을 때 크게), `assets/place-호실-bg.webp`(배치도 칸)를 같은 이름으로 바꾸면 됩니다. 상담실은 `counsel`이에요.
-- **웹툰**: `assets/wt화수-순서.webp`(예: `wt1-01.webp`)로 그림을 넣고 `data.js`의 `webtoon`에 `{ title: "제목", cuts: 장수 },`를 한 줄 추가합니다. 비어 있으면 준비 중 칸이 보여요.
 - **크랙 링크**: `crackUrl`에 주소를 넣으면 버튼이 켜집니다.
 - **인물 바로가기**: 주소 뒤에 `#suzu`처럼 아이디를 붙이면 그 인물이 바로 열립니다.
 

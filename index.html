@@ -21,7 +21,7 @@
   <header class="nav">
     <a class="brand" href="#top"></a>
     <nav aria-label="목차">
-      <a href="#story">시작</a><a href="#plan">배치도</a><a href="#record">입소자</a><a href="#world">세계관</a><a href="#webtoon">웹툰</a>
+      <a href="#story">시작</a><a href="#plan">배치도</a><a href="#record">입소자</a><a href="#world">세계관</a>
     </nav>
     <button class="mind-toggle" type="button" aria-pressed="false" hidden><i aria-hidden="true"></i><span>속마음 읽기</span></button>
     <a class="play" data-play></a>
@@ -86,12 +86,6 @@
       <ol class="docs" id="docs"></ol>
     </section>
 
-    <section id="webtoon" class="wrap">
-      <h2>웹툰</h2>
-      <p class="sub" id="wtSub"></p>
-      <div id="wt"></div>
-    </section>
-
     <section class="end">
       <p>점호가 끝났다. 이제 첫 번째 이름을 부를 차례다.</p>
       <a class="play big" data-play></a>
@@ -106,12 +100,6 @@
   <dialog class="scene" id="scene" aria-labelledby="sceneTitle">
     <img id="sceneImg" alt="">
     <div class="scene-cap"><div><h2 id="sceneTitle"></h2><p id="sceneDesc"></p></div><button class="scene-close" type="button">닫기</button></div>
-  </dialog>
-
-  <dialog class="reader" id="reader" aria-labelledby="readerTitle">
-    <div class="reader-bar"><h2 id="readerTitle"></h2><button class="reader-close" type="button">닫기</button></div>
-    <div class="reader-body" id="readerBody"></div>
-    <div class="reader-nav"><button class="reader-prev" type="button">이전 화</button><button class="reader-next" type="button">다음 화</button></div>
   </dialog>
 
   <script src="data.js"></script>
